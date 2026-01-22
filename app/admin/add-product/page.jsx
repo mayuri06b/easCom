@@ -109,7 +109,7 @@ export default function Page() {
     </div>
 
     {/* Success Message */}
-    <div className="mt-6 text-center">
+    <div className="flex items-center justify-center">
       {success && <SubmitMessage />}
     </div>
 
