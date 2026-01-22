@@ -4,6 +4,7 @@ import SubmitMessage from "@/app/ui/components/SubmitMessage";
 import Cart from "@/app/ui/components/Cart";
 
 import { useState } from "react";
+import Navbar from "@/app/ui/components/Navbar";
 
 export default function Page() {
   const[success, setSuccess] = useState(false);
@@ -42,61 +43,88 @@ export default function Page() {
     setShowData(true);
   }
   return (
-    <>
-      <form onSubmit={handleSubmit}>
+  <>
+  <Navbar />
+    <div className="max-w-xl mx-auto mt-12 bg-white shadow-lg rounded-2xl p-8">
+
+      <h2 className="text-2xl font-semibold mb-6 text-center">
+        Request a Product
+      </h2>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+
         <input
-          name="title"
-          placeholder="title"
-          className="border-black border-2 m-2 p-1 rounded-lg"
+          placeholder="Product Title"
+          className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
           required
           onChange={(e) => setDetails({ ...details, title: e.target.value })}
         />
-        <input
-          name="description"
-          placeholder="description"
-          className="border-black border-2 m-2 p-1 rounded-lg"
+
+        <textarea
+          placeholder="Product Description"
+          className="w-full border rounded-lg px-4 py-2 h-28 resize-none focus:outline-none focus:ring-2 focus:ring-black"
           required
-          onChange={(e) => setDetails({ ...details, description: e.target.value})}
+          onChange={(e) =>
+            setDetails({ ...details, description: e.target.value })
+          }
         />
+
+        <div className="grid grid-cols-2 gap-4">
+          <input
+            placeholder="Price"
+            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+            required
+            onChange={(e) =>
+              setDetails({ ...details, price: e.target.value })
+            }
+          />
+
+          <input
+            placeholder="Category"
+            className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+            required
+            onChange={(e) =>
+              setDetails({ ...details, category: e.target.value })
+            }
+          />
+        </div>
+
         <input
-          name="price"
-          placeholder="price"
-          className="border-black border-2 m-2 p-1 rounded-lg"
+          placeholder="Image URL"
+          className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
           required
-          onChange={(e) => setDetails({ ...details, price: e.target.value })}
+          onChange={(e) =>
+            setDetails({ ...details, imageUrl: e.target.value })
+          }
         />
-        <input
-          name="category"
-          placeholder="category"
-          className="border-black border-2 m-2 p-1 rounded-lg"
-          required
-          onChange={(e) => setDetails({ ...details, category: e.target.value })}
-        />
-        <input
-          name="image-url"
-          placeholder="image-url"
-          className="border-black border-2 m-2 p-1 rounded-lg"
-          required
-          onChange={(e) => setDetails({ ...details, imageUrl: e.target.value })}
-        />
-        {/* <Link href={''}> */}
+
         <button
           type="submit"
-          className="bg-black text-white pl-4 pr-4 pt-2 pb-2 border-2 rounded-4xl"
+          className="w-full bg-black text-white py-3 rounded-xl text-lg hover:opacity-90 transition"
         >
-          {" "}
-          Submit{" "}
+          Submit Request
         </button>
-        {/* </Link> */}
+
       </form>
-      <center>{success && <SubmitMessage />}</center>
+    </div>
+
+    {/* Success Message */}
+    <div className="mt-6 text-center">
+      {success && <SubmitMessage />}
+    </div>
+
+    {/* Actions */}
+    <div className="flex justify-center mt-6">
       <button
         onClick={displayDetails}
-        className="border-2 border-black pt-2 pb-2 pl-7 pr-7 rounded-3xl"
+        className="border border-black px-8 py-2 rounded-xl hover:bg-black hover:text-white transition"
       >
-        Show Data
+        View Requested Products
       </button>
-      {showData && <Cart cart={cart}/>}
-    </>
-  );
+    </div>
+
+    {showData && <Cart cart={cart} />}
+  </>
+);
+
 }
