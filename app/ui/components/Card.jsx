@@ -1,18 +1,36 @@
 import Image from "next/image";
 import Button from "./Button";
 
-export default function Card(items) {
-    const item = items.item
+export default function Card({ item }) {
   return (
-    <div className="flex-col items-center justify-between border-2 border-black-300 w-1/6 h-96 p-5 rounded-2xl">
-      <h1>{item.title}</h1>
-      <Image 
-      width={150}
-      height={150}
-      src={item.image}
-      alt="item-image"></Image>
-      <p>{item.price}$</p>
-      <Button> Show Description </Button>
+    <div className="w-64 rounded-2xl bg-white shadow-md hover:shadow-xl transition overflow-hidden">
+
+      <div className="relative h-56 bg-gray-100">
+        <Image
+          src={item.image}
+          alt={item.title}
+          fill
+          className="object-contain p-4"
+        />
+      </div>
+
+      <div className="p-4 space-y-2">
+        
+        <h2 className="text-sm font-medium line-clamp-2">
+          {item.title}
+        </h2>
+
+        <div className="flex items-center justify-between">
+          <span className="text-lg font-semibold">${item.price}</span>
+          <span className="text-sm text-gray-500">
+            ⭐ {item.rating.rate}
+          </span>
+        </div>
+
+        <Button className="w-full">
+          View Details
+        </Button>
+      </div>
     </div>
   );
 }

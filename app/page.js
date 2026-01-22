@@ -3,7 +3,12 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="relative flex justify-center min-h-screen bg-[url('https://images.unsplash.com/photo-1768725842665-51ed484b36f4?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-center">
+    <div 
+      className="relative flex justify-center min-h-screen bg-cover bg-center"
+      style={{
+        backgroundImage: "url('https://images.unsplash.com/photo-1768725842665-51ed484b36f4?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"
+      }}
+    >
       {/* Overlay div */}
       <div className="m-5 absolute w-11/12 h-11/12 bg-black/60 rounded-4xl text-white text-center p-8 z-10">
         <Navbar />
