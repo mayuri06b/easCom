@@ -1,35 +1,37 @@
-'use client'
-
+// server component
 import Card from "../ui/components/Card";
-import Footer from "../ui/components/Footer";
 import Navbar from "../ui/components/Navbar";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import Footer from "../ui/components/Footer";
+import SearchInput from "../ui/components/SearchInput";
 
-// const router = useRouter();
+export default async function Page({ searchParams }) {
+  const { query, category } = await searchParams;
 
-export default function Page() {
-  const router = useRouter();
-  const [products, setProducts] = useState([]);
+  const res = await fetch("https://fakestoreapi.com/products");
+  let products = await res.json();
 
-  useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
-      .then((res) => res.json())
-      .then(setProducts);
-  }, []);
-  
-  function handleClick(id) {
-    router.push(`/products/${id}`);
+  if (query) {
+    products = products.filter((p) => 
+      p.title.toLowerCase().includes(query.toLowerCase())
+    );
   }
+  if (category && category !== 'all') {
+    products = products.filter((p) => p.category === category);
+  }
+
   return (
     <div>
       <Navbar />
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-        {products.map((product) => (
-          <div className="" key={product.id} onClick={() => handleClick(product.id)}>
-            <Card key={product.id} item={product} />
-          </div>
-        ))}
+      <div className="p-6">
+        <SearchInput /> 
+        
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {products.map((product) => (
+            <a href={`/products/${product.id}`} key={product.id}>
+              <Card item={product} />
+            </a>
+          ))}
+        </div>
       </div>
       <Footer />
     </div>
