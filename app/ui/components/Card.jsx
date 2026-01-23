@@ -7,7 +7,7 @@ export default function Card({ item }) {
 
       <div className="relative h-56 bg-gray-100">
         <Image
-          src={item.image}
+          src={item.image ?? "/placeholder.png"}
           alt={item.title}
           fill
           className="object-contain p-4"
@@ -23,7 +23,7 @@ export default function Card({ item }) {
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">${item.price}</span>
           <span className="text-sm text-gray-500">
-            ⭐ {item.rating.rate}
+            ⭐ {item.rating.rate ?? "N/A"}
           </span>
         </div>
 

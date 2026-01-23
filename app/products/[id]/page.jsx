@@ -18,7 +18,7 @@ export default async function Page({ params }) {
       <div className="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="bg-gray-100 rounded-2xl p-8 flex items-center justify-center">
           <Image
-            src={response[searchKey].image}
+            src={response[searchKey].image === undefined ? "/placeholder.png" : response[searchKey].image}
             alt={response[searchKey].title}
             width={350}
             height={350}

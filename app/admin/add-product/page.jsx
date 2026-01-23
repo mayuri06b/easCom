@@ -15,7 +15,7 @@ export default function Page() {
     description: "",
     price: 0,
     category: "",
-    imageUrl: "",
+    image: "",
   });
 
   async function handleSubmit(e) {
@@ -94,7 +94,7 @@ export default function Page() {
           className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
           required
           onChange={(e) =>
-            setDetails({ ...details, imageUrl: e.target.value })
+            setDetails({ ...details, image: e.target.value })
           }
         />
 
