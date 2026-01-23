@@ -25,7 +25,7 @@ export default function Home() {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 lg:gap-x-4 items-start">
-            <button className="bg-white text-black px-8 py-3 rounded-4xl text-lg lg:text-xl">
+            <button className="bg-white text-black px-8 py-4 rounded-4xl text-lg lg:text-xl">
               Learn more
             </button>
 

@@ -16,7 +16,6 @@ export default function Navbar() {
 
         <Link href="/">Home</Link>
         <Link href="/products">Products</Link>
-        <Link href="/contact">Contact</Link>
         <div className="flex items-center gap-6">
         <Link href="/admin">
           <button className="border-2 px-5 py-2 rounded-4xl bg-black text-white">
@@ -72,13 +71,6 @@ export default function Navbar() {
             className="pl-5 pr-5 py-2 border-2 border-black m-1 rounded-4xl"
           >
             Products
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="pl-5 pr-5 py-2 border-2 border-black m-1 rounded-4xl"
-          >
-            Contact
           </Link>
           <Link href="/admin" onClick={() => setOpen(false)}>
             <button className="border-2 px-5 py-2 rounded-4xl m-1 bg-black text-white">

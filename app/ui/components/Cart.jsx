@@ -28,7 +28,7 @@ export default function Cart({ cart }) {
             {/* Image */}
             <div className="relative h-56 bg-gray-100">
               <Image
-                src={item.imageUrl}
+                src={item.imageUrl ?? "/placeholder.png"}
                 alt={item.title}
                 fill
                 className="object-contain p-6 group-hover:scale-105 transition"
