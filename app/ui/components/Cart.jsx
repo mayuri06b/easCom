@@ -1,7 +1,21 @@
 import Image from "next/image";
+import Footer from "./Footer";
 
-export default function Cart({ cart }) {
+
+export default function Cart({ cart, setCart }) {
   // EMPTY STATE
+  console.log(typeof cart);
+  
+  async function removeItem(id) {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+    await fetch("/api/form", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    console.log(typeof cart);
+  }
+
   if (cart.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center space-y-4">
@@ -28,7 +42,7 @@ export default function Cart({ cart }) {
             {/* Image */}
             <div className="relative h-56 bg-gray-100">
               <Image
-                src={item.imageUrl ?? "/placeholder.png"}
+                src={item.image ?? "/placeholder.png"}
                 alt={item.title}
                 fill
                 className="object-contain p-6 group-hover:scale-105 transition"
@@ -49,7 +63,7 @@ export default function Cart({ cart }) {
 
               <div className="flex items-center justify-between pt-2">
                 <span className="text-lg font-semibold">${item.price}</span>
-                <button className="text-sm border px-4 py-1 rounded-full hover:bg-black hover:text-white transition">
+                <button onClick={() => removeItem(item.id)} className="text-sm border px-4 py-1 rounded-full hover:bg-black hover:text-white transition">
                   Remove
                 </button>
               </div>
@@ -58,15 +72,7 @@ export default function Cart({ cart }) {
         ))}
       </div>
 
-      {/* CART SUMMARY */}
-      <div className="max-w-6xl mx-auto mt-10 flex justify-between items-center p-6 rounded-2xl bg-black text-white">
-        <p className="text-lg">
-          Items in cart: <strong>{cart.length}</strong>
-        </p>
-        <button className="bg-white text-black px-6 py-3 rounded-xl font-medium">
-          Proceed to Checkout
-        </button>
-      </div>
+      <Footer />
     </>
   );
 }

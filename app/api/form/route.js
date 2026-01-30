@@ -13,3 +13,14 @@ export async function POST(request){
 export async function GET() {
     return Response.json(cart);
 }
+
+export async function DELETE(request){
+    const {id} = await request.json();
+    const index = cart.findIndex(item => item.id === id);
+    if(index !== -1){
+        cart.splice(index, 1);
+        return Response.json({success: true});
+    } else {
+        return Response.json({success: false, message: "Item not found"});
+    }
+}

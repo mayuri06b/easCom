@@ -71,6 +71,7 @@ export default function Page() {
 
         <div className="grid grid-cols-2 gap-4">
           <input
+            type="Number"
             placeholder="Price"
             className="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
             required
@@ -123,7 +124,7 @@ export default function Page() {
       </button>
     </div>
 
-    {showData && <Cart cart={cart} />}
+    {showData && <Cart cart={cart} setCart={setCart} />}
   </>
 );
 

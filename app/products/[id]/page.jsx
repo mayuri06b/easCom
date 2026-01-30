@@ -66,7 +66,7 @@ export default function Page({ params }) {
 
           <div className="flex gap-4">
             <button
-              onClick={() => addToCart(product)}
+              onClick={() => addToCart(product) }
               className="bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition"
             >
               Add to Cart
