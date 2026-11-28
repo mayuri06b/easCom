@@ -3,7 +3,7 @@ import Button from "./Button";
 
 export default function Card({ item }) {
   return (
-    <div className="w-64 rounded-2xl bg-white shadow-md hover:shadow-xl transition overflow-hidden">
+    <div className="w-full rounded-2xl bg-white shadow-md hover:shadow-xl transition overflow-hidden">
 
       <div className="relative h-56 bg-gray-100">
         <Image

@@ -11,7 +11,7 @@ export default function Home() {
       }}
     >
       {/* Overlay */}
-      <div className="m-5 absolute w-11/12 h-11/12 bg-black/60 rounded-4xl text-white text-center p-4 sm:p-6 lg:p-8 z-10">
+      <div className="m-5 absolute w-11/12 min-h-[91.6667%] bg-black/60 rounded-4xl text-white text-center p-4 sm:p-6 lg:p-8 z-10">
         <Navbar />
 
         <div className="flex-col justify-center mt-24 sm:mt-28 lg:mt-36 space-y-10 lg:space-y-16">
