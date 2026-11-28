@@ -4,6 +4,7 @@ import Navbar from "../ui/components/Navbar";
 import Footer from "../ui/components/Footer";
 import SearchInput from "../ui/components/SearchInput";
 import CategoryButton from "../ui/components/CategoryButton";
+import { requestedProducts } from "../lib/requestedProducts";
 
 export default async function Page({ searchParams }) {
   const filters = await searchParams;
@@ -11,14 +12,9 @@ export default async function Page({ searchParams }) {
   const category = filters.category || "all";
   const res = await fetch("https://fakestoreapi.com/products");
   const res2 = await fetch("https://fakestoreapi.com/products/categories");
-  const res3 = await fetch("http://localhost:3000/api/form");
-  const cartItems = await res3.json();
-  console.log('This are cart items ');
-  console.log(cartItems);
   let categories = await res2.json();
-  console.log(categories);
   let products = await res.json();
-  products.push(...cartItems);
+  products.push(...requestedProducts);
 
   if (query) {
     products = products.filter((p) =>
