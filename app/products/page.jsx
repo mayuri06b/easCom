@@ -10,10 +10,12 @@ export default async function Page({ searchParams }) {
   const filters = await searchParams;
   const query = filters.query || "";
   const category = filters.category || "all";
-  const res = await fetch("https://fakestoreapi.com/products");
-  const res2 = await fetch("https://fakestoreapi.com/products/categories");
-  let categories = await res2.json();
-  let products = await res.json();
+  const [res, res2] = await Promise.all([
+    fetch("https://fakestoreapi.com/products"),
+    fetch("https://fakestoreapi.com/products/categories"),
+  ]);
+  let categories = res2.ok ? await res2.json() : [];
+  let products = res.ok ? await res.json() : [];
   products.push(...requestedProducts);
 
   if (query) {
