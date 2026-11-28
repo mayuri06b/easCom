@@ -41,7 +41,7 @@ export default function CartPage() {
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between bg-white shadow-md rounded-2xl p-4"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white shadow-md rounded-2xl p-4"
                 >
                   <div className="flex items-center gap-6">
                     <Image

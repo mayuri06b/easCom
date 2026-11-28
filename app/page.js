@@ -11,10 +11,10 @@ export default function Home() {
       }}
     >
       {/* Overlay */}
-      <div className="m-5 absolute w-11/12 h-11/12 bg-black/60 rounded-4xl text-white text-center p-4 sm:p-6 lg:p-8 z-10">
+      <div className="m-5 absolute w-11/12 min-h-[91.6667%] bg-black/60 rounded-4xl text-white text-center p-4 sm:p-6 lg:p-8 z-10">
         <Navbar />
 
-        <div className="flex-col justify-center mt-24 sm:mt-28 lg:mt-36 space-y-10 lg:space-y-16">
+        <div className="flex-col justify-center mt-24 sm:mt-28 lg:mt-36 pb-10 sm:pb-14 lg:pb-20 space-y-10 lg:space-y-16">
           
           {/* Heading */}
           <div className="text-start lg:w-6xl">
@@ -42,7 +42,7 @@ export default function Home() {
 
           {/* Text Content */}
           <div>
-            <p className="text-sm sm:text-base lg:text-lg font-black lg:w-1/4 text-start pb-4">
+            <p className="text-sm sm:text-base lg:text-lg font-medium lg:w-1/4 text-start pb-4">
               #GENZ LUXURY BRAND
             </p>
 
